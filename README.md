@@ -168,8 +168,8 @@ At least **8 GB of RAM** is recommended. Qdrant is downloaded automatically by t
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/moosarehan/self-rag.git
-cd self-rag
+git clone https://github.com/moosarehan/codemind-ai.git
+cd codemind-ai
 ```
 
 ### 2. Run the setup script
@@ -303,7 +303,7 @@ All settings live in `.env` (copy `.env.example`). The ones you are most likely 
 ## 📁 Project structure
 
 ```
-self-rag/
+codemind-ai/
 ├── backend/
 │   ├── app/
 │   │   ├── api/            REST + Server-Sent Events endpoints
