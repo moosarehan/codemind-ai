@@ -1,6 +1,7 @@
 """Authentication endpoints."""
 from __future__ import annotations
 
+import hmac
 import re
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -8,6 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.security import (
     audit,
     create_session,
@@ -28,6 +30,7 @@ class RegisterIn(BaseModel):
     email: str = Field(max_length=320)
     password: str = Field(min_length=10, max_length=256)
     display_name: str = Field(min_length=1, max_length=120)
+    invite_code: str | None = Field(default=None, max_length=200)
 
     @field_validator("email")
     @classmethod
@@ -58,6 +61,12 @@ def user_out(u: User) -> dict:
 @router.post("/register", status_code=201)
 def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
     enforce_rate_limit(f"register:{request.client.host if request.client else '?'}", 10)
+    settings = get_settings()
+    if not settings.registration_enabled:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Registration is closed on this server")
+    required = (settings.registration_invite_code or "").strip()
+    if required and not hmac.compare_digest((body.invite_code or "").strip().encode(), required.encode()):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "A valid invite code is required to register")
     if db.scalar(select(User).where(User.email == body.email)):
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
     first = db.scalar(select(User).limit(1)) is None
