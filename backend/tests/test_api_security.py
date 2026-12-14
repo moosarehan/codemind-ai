@@ -202,3 +202,26 @@ def test_audit_log_has_no_sensitive_content(client, db):
     for row in db.query(AuditLog).all():
         blob = str(row.details or "") + str(row.action)
         assert "Password-12345" not in blob and "Bearer" not in blob
+
+
+def test_registration_can_be_closed_or_require_an_invite_code(client, monkeypatch):
+    """Public deployments can close registration or require an invite code; login is unaffected."""
+    from app.core.config import get_settings
+    rate_limiter.reset()
+    s = get_settings()
+    body = {"email": f"inv-{uuid.uuid4().hex[:8]}@example.com", "password": "invitepass123", "display_name": "Inv"}
+
+    monkeypatch.setattr(s, "registration_enabled", False)
+    r = client.post("/api/auth/register", json=body)
+    assert r.status_code == 403 and "closed" in r.text.lower()
+
+    monkeypatch.setattr(s, "registration_enabled", True)
+    monkeypatch.setattr(s, "registration_invite_code", "demo-code-42")
+    assert client.post("/api/auth/register", json=body).status_code == 403                       # missing code
+    assert client.post("/api/auth/register", json={**body, "invite_code": "wrong"}).status_code == 403
+    r = client.post("/api/auth/register", json={**body, "invite_code": " demo-code-42 "})
+    assert r.status_code == 201, r.text
+
+    monkeypatch.setattr(s, "registration_enabled", False)                                       # existing users can still sign in
+    r = client.post("/api/auth/login", json={"email": body["email"], "password": body["password"]})
+    assert r.status_code == 200
