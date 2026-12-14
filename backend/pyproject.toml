@@ -1,0 +1,51 @@
+[project]
+name = "codemind-backend"
+version = "1.0.0"
+description = "CodeMind AI - Self-Reflective RAG codebase intelligence assistant (FastAPI + LangGraph + Qdrant + SQLite + NVIDIA)"
+requires-python = ">=3.12,<3.13"
+# Top-level dependencies pinned to the versions verified together on Windows / Python 3.12.10.
+# The full transitive lock is requirements.lock.txt (pip freeze of the tested environment).
+dependencies = [
+  "fastapi==0.168.0",
+  "uvicorn[standard]==0.56.0",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "SQLAlchemy==2.1.10",
+  "alembic==1.20.1",
+  "aiosqlite==0.22.1",
+  "langgraph==1.3.3",
+  "langgraph-checkpoint-sqlite==3.2.0",
+  "langchain-core==1.9.4",
+  "langchain-text-splitters==1.2.0",
+  "qdrant-client==1.20.1",
+  "fastembed==0.9.1",
+  "tree-sitter==0.26.1",
+  "tree-sitter-language-pack==2.2.0",
+  "docling==2.158.0",
+  "transformers==4.57.6",
+  "huggingface-hub<2.0",
+  "httpx==0.29.0",
+  "argon2-cffi==25.1.0",
+  "cryptography==51.0.1",
+  "PyYAML==6.0.4",
+  "defusedxml==0.7.1",
+  "markdown-it-py==4.3.0",
+  "networkx==3.7",
+  "portalocker==4.4.2",
+  "python-multipart==0.0.34",
+  "python-docx==1.2.0",
+  "python-dotenv==1.2.4",
+  "GitPython==3.2.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "pytest-asyncio==1.5.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "live: calls the real NVIDIA API (requires NVIDIA_API_KEY)",
+  "qdrant: requires a running Qdrant server",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+asyncio_default_fixture_loop_scope = "function"
