@@ -108,6 +108,10 @@ class Settings(BaseSettings):
     github_oauth_redirect_url: str = "http://localhost:8000/api/integrations/github/oauth/callback"
     frontend_url: str = "http://localhost:5173"
 
+    # Public deployments: turn registration off, or require an invite code to create an account.
+    registration_enabled: bool = True
+    registration_invite_code: str | None = Field(default=None, repr=False)
+
     jira_base_url: str | None = None
     jira_email: str | None = None
     jira_api_token: str | None = Field(default=None, repr=False)
