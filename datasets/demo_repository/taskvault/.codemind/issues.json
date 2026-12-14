@@ -1,0 +1,71 @@
+{
+  "format": "codemind-local-issue-export/v1",
+  "issues": [
+    {
+      "number": 1,
+      "title": "Set up project skeleton",
+      "state": "closed",
+      "labels": ["chore"],
+      "body": "Create the FastAPI backend skeleton with SQLite and a basic README.",
+      "created_at": "2026-01-05T09:00:00Z"
+    },
+    {
+      "number": 2,
+      "title": "Role-based access control for user management",
+      "state": "closed",
+      "labels": ["feature", "security"],
+      "body": "Only administrators should be able to list users and change roles. Introduce admin, editor and viewer roles with a permission map so that routes declare the permission they need.",
+      "comments": [
+        {"author": "reviewer", "body": "Please make sure admins cannot demote themselves and lock everyone out."}
+      ],
+      "created_at": "2026-01-12T10:00:00Z"
+    },
+    {
+      "number": 3,
+      "title": "Expired access tokens are still accepted",
+      "state": "closed",
+      "labels": ["bug", "security"],
+      "body": "validate_token() checks the signature but never compares the exp claim with the current time, so a token keeps working forever after it was issued. Steps: log in, wait past the expiry, call /api/auth/me -> 200. Expected 401.",
+      "comments": [
+        {"author": "maintainer", "body": "Fix: reject tokens whose exp is in the past and add a regression test in tests/test_security.py."}
+      ],
+      "created_at": "2026-01-20T14:30:00Z"
+    },
+    {
+      "number": 4,
+      "title": "Brute-force protection for the login endpoint",
+      "state": "closed",
+      "labels": ["security"],
+      "body": "The login endpoint has no throttling. Add a limit of 5 attempts per minute per client IP and email.",
+      "created_at": "2026-02-02T08:15:00Z"
+    },
+    {
+      "number": 5,
+      "title": "Shorten access token lifetime",
+      "state": "closed",
+      "labels": ["security"],
+      "body": "Security review recommended reducing the access token lifetime from 60 to 30 minutes because tokens cannot be refreshed and are stored in memory on shared machines.",
+      "created_at": "2026-02-10T11:00:00Z"
+    },
+    {
+      "number": 6,
+      "title": "Support refresh tokens",
+      "state": "open",
+      "labels": ["feature"],
+      "body": "Users are logged out every 30 minutes. Investigate adding refresh tokens. Not implemented yet.",
+      "created_at": "2026-02-15T16:45:00Z"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 7,
+      "title": "Enforce token expiration (fixes #3)",
+      "state": "merged",
+      "merged_at": "2026-01-21T09:00:00Z",
+      "body": "validate_token now raises TokenError('token expired') when exp <= now. Adds test_expired_token_is_rejected.",
+      "review_comments": [
+        {"author": "reviewer", "body": "Consider injecting `now` for testability.", "path": "backend/app/security.py"}
+      ]
+    }
+  ]
+}
