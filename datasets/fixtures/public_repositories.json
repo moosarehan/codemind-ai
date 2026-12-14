@@ -1,0 +1,29 @@
+{
+  "description": "Public repositories used for CodeMind testing. Each one is imported into its own workspace; they are never mixed into one knowledge base. SHAs were taken with `git ls-remote` and licenses through the GitHub license API on 2026-12-14.",
+  "repositories": [
+    {
+      "fixture": "httpx",
+      "url": "https://github.com/encode/httpx",
+      "branch": "master",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "license": "BSD-3-Clause",
+      "used_for": "Live public GitHub import E2E (scripts/e2e_public_github.py)"
+    },
+    {
+      "fixture": "flask",
+      "url": "https://github.com/pallets/flask",
+      "branch": "main",
+      "commit_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "license": "BSD-3-Clause",
+      "used_for": "Optional larger import"
+    },
+    {
+      "fixture": "fastapi",
+      "url": "https://github.com/fastapi/fastapi",
+      "branch": "master",
+      "commit_sha": "a11076c7e22a1d756f3641e7e4a8d8b4b886b229",
+      "license": "MIT",
+      "used_for": "Optional larger import"
+    }
+  ]
+}
