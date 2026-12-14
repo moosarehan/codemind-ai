@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CodeMind AI"><rect width="64" height="64" rx="14" fill="#FFFFFF"/><defs><linearGradient id="cmg" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C3AED"/><stop offset="0.55" stop-color="#6D28D9"/><stop offset="1" stop-color="#0891B2"/></linearGradient></defs>
+<g stroke="#4F46E5" stroke-width="1.4" stroke-linecap="round" opacity="0.75"><path d="M32 32 17.9 17.9M32 32H12M32 32 17.9 46.1M32 32 32 12M32 32 32 52"/></g>
+<path d="M46.1 17.9A20 20 0 1 0 46.1 46.1" fill="none" stroke="url(#cmg)" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M41 25.5 47.5 32 41 38.5" fill="none" stroke="#0891B2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#6D28D9"><circle cx="17.9" cy="17.9" r="2.8"/><circle cx="12" cy="32" r="2.8"/><circle cx="17.9" cy="46.1" r="2.8"/><circle cx="32" cy="12" r="2.8"/><circle cx="32" cy="52" r="2.8"/></g>
+<circle cx="32" cy="32" r="5.2" fill="#0891B2"/><circle cx="32" cy="32" r="8.5" fill="none" stroke="#0891B2" stroke-opacity="0.35" stroke-width="1.2"/></svg>
