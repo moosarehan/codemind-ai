@@ -1,0 +1,19 @@
+[Unit]
+Description=CodeMind AI - Next.js frontend and backend-for-frontend (localhost only, behind Caddy)
+After=network.target codemind-api.service
+Wants=codemind-api.service
+
+[Service]
+User=__USER__
+WorkingDirectory=__APP_DIR__/frontend
+Environment=NODE_ENV=production
+Environment=CODEMIND_API_URL=http://127.0.0.1:8000
+Environment=CODEMIND_SECURE_COOKIES=true
+ExecStart=/usr/local/bin/node __APP_DIR__/frontend/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 5173
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
