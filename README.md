@@ -208,6 +208,8 @@ This starts four things: **Qdrant** (search), the **API** (port 8000), the **ind
 
 Go to **http://localhost:5173**. To check the backend is healthy, open http://127.0.0.1:8000/ready.
 
+Want it online? [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) deploys it on a free Oracle Cloud server with HTTPS.
+
 Having trouble? See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) and
 [docs/INSTALL_WINDOWS.md](docs/INSTALL_WINDOWS.md).
 
@@ -330,6 +332,7 @@ codemind-ai/
 │   ├── evaluation/         the 150-question benchmark
 │   └── fixtures/           public repositories used in import tests
 ├── docs/                   architecture, API, install, user guide, evaluation, performance
+├── deploy/linux/           server setup, systemd services and HTTPS config
 └── scripts/                setup, start, test and evaluation scripts
 ```
 
@@ -399,6 +402,7 @@ The full, honest status of every feature is in [IMPLEMENTATION_STATUS.md](IMPLEM
 | [docs/API.md](docs/API.md) | REST and SSE endpoints (interactive docs at http://127.0.0.1:8000/docs) |
 | [docs/EVALUATION.md](docs/EVALUATION.md) | Datasets, baselines, metrics and results |
 | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Streaming, latency, ingestion speed and Lighthouse |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Putting CodeMind online for free on Oracle Cloud, with HTTPS |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common problems and fixes |
 | [frontend/README.md](frontend/README.md) | Frontend architecture and design system |
 
