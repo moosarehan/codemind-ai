@@ -1,0 +1,20 @@
+[Unit]
+Description=CodeMind AI - Qdrant vector database (localhost only)
+After=network.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__APP_DIR__/data/qdrant
+Environment=QDRANT__STORAGE__STORAGE_PATH=__APP_DIR__/data/qdrant/storage
+Environment=QDRANT__STORAGE__SNAPSHOTS_PATH=__APP_DIR__/data/qdrant/snapshots
+Environment=QDRANT__SERVICE__HOST=127.0.0.1
+Environment=QDRANT__TELEMETRY_DISABLED=true
+ExecStart=__APP_DIR__/tools/qdrant/qdrant
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
