@@ -20,8 +20,9 @@ export async function login(email: string, password: string) {
   return api<AuthResult>("/api/auth/login", { method: "POST", json: { email, password } });
 }
 
-export async function register(display_name: string, email: string, password: string) {
-  return api<AuthResult>("/api/auth/register", { method: "POST", json: { display_name, email, password } });
+export async function register(display_name: string, email: string, password: string, invite_code?: string) {
+  const json = invite_code ? { display_name, email, password, invite_code } : { display_name, email, password };
+  return api<AuthResult>("/api/auth/register", { method: "POST", json });
 }
 
 /** Logout: revoke the backend session, clear the HttpOnly cookie (server), then drop all private client state. */
