@@ -1,0 +1,16 @@
+[Unit]
+Description=CodeMind AI - FastAPI backend (localhost only)
+After=network-online.target codemind-qdrant.service
+Wants=network-online.target codemind-qdrant.service
+
+[Service]
+User=__USER__
+WorkingDirectory=__APP_DIR__/backend
+ExecStart=__APP_DIR__/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
