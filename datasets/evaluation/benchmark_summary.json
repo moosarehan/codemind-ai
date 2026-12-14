@@ -1,0 +1,18 @@
+{
+  "total": 150,
+  "by_category": {
+    "general": 25,
+    "codebase": 30,
+    "architecture": 20,
+    "git_history": 15,
+    "dependency": 15,
+    "tests": 15,
+    "multi_source": 15,
+    "unanswerable": 15
+  },
+  "by_split": {
+    "heldout": 100,
+    "tuning": 50
+  },
+  "repository_commit_sha": "89ba07e8880559e564368f0d600f1f393191977d"
+}
