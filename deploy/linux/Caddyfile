@@ -1,0 +1,15 @@
+# CodeMind AI - public HTTPS entry point. Caddy obtains and renews the TLS certificate automatically.
+# Only the Next.js frontend is exposed; it talks to the API on 127.0.0.1 server-side.
+__DOMAIN__ {
+	encode zstd gzip
+
+	# Repository uploads are limited by the API (MAX_UPLOAD_SIZE_MB); allow a little headroom here.
+	request_body {
+		max_size 110MB
+	}
+
+	reverse_proxy 127.0.0.1:5173 {
+		# Stream Server-Sent Events (chat tokens, indexing progress) immediately instead of buffering them.
+		flush_interval -1
+	}
+}
