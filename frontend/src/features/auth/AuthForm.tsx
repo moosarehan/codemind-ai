@@ -27,6 +27,7 @@ const registerSchema = z.object({
   email: z.string().trim().min(1, "Enter your email").email("Enter a valid email address").max(320),
   password: z.string().min(10, "Use at least 10 characters").max(256)
     .refine((v) => /[A-Za-z]/.test(v) && /\d/.test(v), "Include both letters and digits"),
+  invite_code: z.string().trim().max(200).optional(),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
@@ -43,7 +44,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const isLogin = mode === "login";
   const form = useForm<RegisterValues>({
     resolver: zodResolver((isLogin ? loginSchema : registerSchema) as typeof registerSchema),
-    defaultValues: { display_name: "", email: "", password: "" },
+    defaultValues: { display_name: "", email: "", password: "", invite_code: "" },
     mode: "onTouched",
   });
   const { register: field, handleSubmit, formState } = form;
@@ -52,7 +53,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const onSubmit = handleSubmit(async (v) => {
     setServerError(null);
     try {
-      const res = isLogin ? await login(v.email, v.password) : await register(v.display_name, v.email, v.password);
+      const res = isLogin ? await login(v.email, v.password) : await register(v.display_name, v.email, v.password, v.invite_code || undefined);
       // Only after the backend confirmed the credentials.
       qc.clear();
       qc.setQueryData(qk.me, res.user);
@@ -62,7 +63,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       router.refresh();
     } catch (e) {
       const msg = e instanceof ApiError
-        ? e.status === 401 ? "Incorrect email or password." : e.status === 429 ? "Too many attempts. Wait a minute and try again." : e.message
+        ? e.status === 401 ? "Incorrect email or password." : e.status === 429 ? "Too many attempts. Wait a minute and try again."
+          : e.status === 403 && !isLogin ? `${e.message}. Ask the person who runs this server for an invite code.` : e.message
         : "Could not reach CodeMind. Check that the API is running.";
       setServerError(msg);
     }
@@ -107,6 +109,13 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           {errors.password ? <p id="pw-err" className="mt-1 text-xs text-danger-text">{errors.password.message}</p>
             : !isLogin && <p id="pw-hint" className="mt-1 text-xs text-muted">At least 10 characters with letters and digits.</p>}
         </motion.div>
+        {!isLogin && (
+          <motion.div variants={fadeUp}>
+            <Label htmlFor="invite_code">Invite code <span className="font-normal text-muted">(if this server requires one)</span></Label>
+            <Input id="invite_code" autoComplete="off" spellCheck={false} aria-describedby="invite-hint" {...field("invite_code")} />
+            <p id="invite-hint" className="mt-1 text-xs text-muted">Leave empty unless you were given a code.</p>
+          </motion.div>
+        )}
 
         {serverError && (
           <motion.div initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: [0, -4, 4, -2, 0] }} transition={{ duration: 0.35 }} id="auth-error">
