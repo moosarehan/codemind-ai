@@ -1,4 +1,55 @@
-# Deploying CodeMind AI on Oracle Cloud (Always Free)
+# Deploying CodeMind AI
+
+Two ways to put CodeMind online:
+
+| | [Quick public demo from your PC](#quick-public-demo-from-your-pc-cloudflare-tunnel) | [Oracle Cloud server](#deploying-on-oracle-cloud-always-free) |
+|---|---|---|
+| Cost | Free, no account needed | Free (Always Free tier; card needed to sign up) |
+| Setup | About 5 minutes | 30–60 minutes |
+| Online | Only while your PC is on and the script is running | 24/7 |
+| Link | Random, changes on every start: `https://xxxx.trycloudflare.com` | Fixed: `https://<your-ip>.sslip.io` |
+
+---
+
+## Quick public demo from your PC (Cloudflare tunnel)
+
+A free Cloudflare *quick tunnel* gives the CodeMind already running on your PC a public HTTPS link. Cloudflare
+describes quick tunnels as meant for testing, with no uptime guarantee: good for a demo at a set time, not for a
+site that must always be up.
+
+**One-time setup**
+
+1. Download `cloudflared-windows-amd64.exe` from the official releases page,
+   https://github.com/cloudflare/cloudflared/releases, and save it as `tools\cloudflared\cloudflared.exe`.
+   (Optional check: Windows shows it as signed by *Cloudflare, Inc.* under *Properties → Digital Signatures*.)
+2. Protect registration. Add to the project's `.env` (pick your own code):
+   ```
+   REGISTRATION_INVITE_CODE=choose-a-code
+   ```
+3. Mark the login cookie as HTTPS-only. Create `frontend\.env.production.local` containing:
+   ```
+   CODEMIND_SECURE_COOKIES=true
+   ```
+4. Build the production frontend:
+   ```powershell
+   cd frontend; npm run build; cd ..
+   ```
+
+**Every time you want it online**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-public.ps1
+```
+
+The script starts whatever isn't running yet (Qdrant, API, worker, production frontend), then opens the tunnel.
+Look for the line with **`https://....trycloudflare.com`**: that's your public link. Share it together with the
+invite code. **Keep the window open**; closing it or pressing **Ctrl+C** takes the site offline.
+
+While the tunnel is open, your PC must stay on and awake (set *Sleep* to *Never* in Windows power settings).
+
+---
+
+## Deploying on Oracle Cloud (Always Free)
 
 This guide puts CodeMind on the internet at an HTTPS address such as `https://129-146-10-20.sslip.io`, on a free
 Oracle Cloud server. It takes about 30–60 minutes, most of it waiting for installs.
