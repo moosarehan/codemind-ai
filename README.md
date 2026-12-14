@@ -375,21 +375,7 @@ backend\.venv\Scripts\python.exe scripts\run_evaluation.py --repository-id <your
 
 More: [frontend/SECURITY_REVIEW.md](frontend/SECURITY_REVIEW.md).
 
-## ⚠️ Known limitations
-
-- **It's slower than a plain chatbot.** Self-checking costs about 10–14 model calls per repository question.
-  Streaming hides most of the wait, but complex questions can take a minute or more.
-- **Long answers can be cut short** at the 2,048-token output limit (`LLM_MAX_OUTPUT_TOKENS`).
-- **NVIDIA content screening** occasionally refuses to embed a chunk. Those chunks are skipped and reported as a
-  warning, not silently lost.
-- **Unauthenticated GitHub imports** are limited by GitHub's rate limit (60 requests per hour), so large public
-  repositories may import only part of their issues. Add a token to lift the limit.
-- **Not yet tested with real credentials:** GitHub sign-in (OAuth), private GitHub repositories and Jira are
-  implemented, but have not been tested with live credentials.
-- **Windows only, as tested.** The scripts are PowerShell. The Python and Node code is cross-platform, but other
-  operating systems have not been tested.
-
-The full, honest status of every feature is in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+#
 
 ## 📚 Documentation
 
