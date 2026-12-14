@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------------------------
+   CodeMind AI design tokens. Dark-first; .light overrides the semantic layer only.
+   Contrast (WCAG 2.2 AA) checked for text tokens against --cm-bg and --cm-surface: see DESIGN_SYSTEM.md.
+   --------------------------------------------------------------------------------------------- */
+:root,
+.dark {
+  --cm-bg: #080b12;
+  --cm-bg-2: #0d111c;
+  --cm-surface: #121827;
+  --cm-surface-2: #182033;
+  --cm-input: #0f1521;
+  --cm-border: #252e40;
+  --cm-border-strong: #34405a;
+  --cm-text: #f1f5f9;
+  --cm-text-2: #a0aec0;
+  --cm-muted: #8593a8; /* lifted from #77849A so small muted text keeps >= 4.5:1 on surfaces */
+  --cm-violet: #8b5cf6;
+  --cm-violet-text: #a78bfa;
+  --cm-cyan: #22d3ee;
+  --cm-indigo: #6366f1;
+  --cm-success: #22c55e;
+  --cm-warning: #f59e0b;
+  --cm-error: #f43f5e;
+  --cm-success-text: #4ade80;
+  --cm-warning-text: #fbbf24;
+  --cm-error-text: #fb7185;
+  --cm-focus: #22d3ee;
+  --cm-grid: rgba(139, 92, 246, 0.07);
+  --cm-glass: rgba(18, 24, 39, 0.72);
+  color-scheme: dark;
+}
+
+.light {
+  --cm-bg: #f7f8fb;
+  --cm-bg-2: #eef1f6;
+  --cm-surface: #ffffff;
+  --cm-surface-2: #f3f5f9;
+  --cm-input: #ffffff;
+  --cm-border: #d9dfe9;
+  --cm-border-strong: #c3ccdb;
+  --cm-text: #0b1120;
+  --cm-text-2: #334155;
+  --cm-muted: #55627a;
+  --cm-violet: #7c3aed;
+  --cm-violet-text: #6d28d9;
+  --cm-cyan: #0e7490;
+  --cm-indigo: #4f46e5;
+  --cm-success-text: #15803d;
+  --cm-warning-text: #b45309;
+  --cm-error-text: #be123c;
+  --cm-focus: #6d28d9;
+  --cm-grid: rgba(76, 29, 149, 0.06);
+  --cm-glass: rgba(255, 255, 255, 0.78);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--cm-bg);
+  --color-bg-2: var(--cm-bg-2);
+  --color-surface: var(--cm-surface);
+  --color-surface-2: var(--cm-surface-2);
+  --color-input: var(--cm-input);
+  --color-border: var(--cm-border);
+  --color-border-strong: var(--cm-border-strong);
+  --color-fg: var(--cm-text);
+  --color-fg-2: var(--cm-text-2);
+  --color-muted: var(--cm-muted);
+  --color-violet: var(--cm-violet);
+  --color-violet-text: var(--cm-violet-text);
+  --color-cyan: var(--cm-cyan);
+  --color-indigo: var(--cm-indigo);
+  --color-success: var(--cm-success);
+  --color-warning: var(--cm-warning);
+  --color-danger: var(--cm-error);
+  --color-success-text: var(--cm-success-text);
+  --color-warning-text: var(--cm-warning-text);
+  --color-danger-text: var(--cm-error-text);
+  --color-focus: var(--cm-focus);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
+  --text-2xs: 0.6875rem;
+  --radius-card: 14px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(139, 92, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--cm-bg);
+    color: var(--cm-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgba(139, 92, 246, 0.35); }
+  :focus-visible {
+    outline: 2px solid var(--cm-focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  * { scrollbar-width: thin; scrollbar-color: var(--cm-border-strong) transparent; }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+}
+
+@layer components {
+  .cm-grid-bg {
+    background-image:
+      linear-gradient(var(--cm-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cm-grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .cm-glass {
+    background: var(--cm-glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .cm-gradient-text {
+    background: linear-gradient(100deg, #c4b5fd 0%, var(--cm-violet) 35%, var(--cm-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .light .cm-gradient-text {
+    background: linear-gradient(100deg, #5b21b6, #4f46e5 50%, #0e7490);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .cm-hairline { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+  .cm-skeleton {
+    background: linear-gradient(90deg, var(--cm-surface) 25%, var(--cm-surface-2) 50%, var(--cm-surface) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .cm-dash-flow { stroke-dasharray: 6 6; animation: dash 1s linear infinite; }
+  .cite-highlight { background: rgba(139, 92, 246, 0.18); }
+  .cite-glyph { background: var(--cm-violet); width: 3px !important; margin-left: 4px; }
+
+  /* Safe markdown output */
+  .cm-markdown { line-height: 1.65; overflow-wrap: anywhere; }
+  .cm-markdown > * + * { margin-top: 0.7em; }
+  .cm-markdown h1, .cm-markdown h2, .cm-markdown h3 { font-weight: 600; margin-top: 1.1em; }
+  .cm-markdown h1 { font-size: 1.15rem; }
+  .cm-markdown h2 { font-size: 1.05rem; }
+  .cm-markdown h3 { font-size: 0.95rem; }
+  .cm-markdown ul { list-style: disc; padding-left: 1.3em; }
+  .cm-markdown ol { list-style: decimal; padding-left: 1.3em; }
+  .cm-markdown a { color: var(--cm-violet-text); text-decoration: underline; text-underline-offset: 2px; }
+  .cm-markdown code { font-family: var(--font-mono); font-size: 0.85em; }
+  .cm-markdown :not(pre) > code { background: var(--cm-surface-2); border: 1px solid var(--cm-border); border-radius: 5px; padding: 0.05em 0.35em; }
+  .cm-markdown pre { background: var(--cm-bg); border: 1px solid var(--cm-border); border-radius: 10px; padding: 0.9em 1em; overflow-x: auto; font-size: 0.82rem; }
+  .cm-markdown table { border-collapse: collapse; font-size: 0.85em; display: block; overflow-x: auto; }
+  .cm-markdown th, .cm-markdown td { border: 1px solid var(--cm-border); padding: 0.3em 0.6em; }
+  .cm-markdown blockquote { border-left: 3px solid var(--cm-violet); padding-left: 0.8em; color: var(--cm-text-2); }
+
+  /* highlight.js tokens (CodeMind palette) */
+  .hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #c4b5fd; }
+  .hljs-string, .hljs-attr { color: #67e8f9; }
+  .hljs-number, .hljs-literal { color: #fbbf24; }
+  .hljs-comment { color: #7c879b; font-style: italic; }
+  .hljs-title, .hljs-function .hljs-title { color: #a5b4fc; }
+  .hljs-type, .hljs-class .hljs-title { color: #f0abfc; }
+  .light .hljs-keyword, .light .hljs-built_in { color: #6d28d9; }
+  .light .hljs-string, .light .hljs-attr { color: #0e7490; }
+  .light .hljs-number { color: #b45309; }
+  .light .hljs-title { color: #4338ca; }
+
+  /* React Flow theming */
+  .react-flow { --xy-background-color: transparent; }
+  .react-flow__controls button { background: var(--cm-surface); border-color: var(--cm-border); color: var(--cm-text); fill: var(--cm-text); }
+  .react-flow__controls button:hover { background: var(--cm-surface-2); }
+  .react-flow__minimap { background: var(--cm-bg-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
