@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+public/monaco/
+test-results/
+playwright-report/
